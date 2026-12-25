@@ -184,7 +184,9 @@ code { font-family: var(--mono); font-size: .94em; }
 .fig .f-dim { fill: #7C86A3; } .f-hist { fill: #6F8BE0; stroke: #fff; stroke-width: 1.5; } .f-bx { stroke: var(--blue); stroke-width: 2; } .f-bm { stroke: var(--red); stroke-width: 3; } .f-hit2 { fill: #FFE3A6; } .f-raw { stroke: #A9B4D0; stroke-width: 2; fill: none; }
 .f-c0 { fill: #fff; stroke: #8B9BC9; } .f-c1 { fill: #2B3350; stroke: #8B9BC9; } .f-blk { fill: #0B0F1C; } .f-err { fill: #F9D9DC; stroke: var(--red); stroke-width: 2; } .f-kb { fill: #BFE3C8; stroke: #8B9BC9; } .f-ks { fill: #FFC98A; stroke: #8B9BC9; }
 .f-grid { stroke: #DCE2F1; stroke-width: 1; } .f-stem { stroke: #8B9BC9; stroke-width: 1.5; stroke-dasharray: 3 3; } .f-g { fill: var(--pale); stroke: var(--blue); stroke-width: 2; stroke-linejoin: round; } .f-nof { fill: none; } .f-wire { stroke: var(--ink); stroke-width: 1.6; fill: none; }
-.cal { margin: 0 0 1.7em; padding: 14px 20px; border: 1.5px solid var(--rule); border-radius: 10px; font-family: var(--mono); font-size: 16px; line-height: 1.7; overflow-x: auto; }
+.cal { width: auto; margin: 0 0 1.7em; padding: 12px 20px; border: 1.5px solid var(--rule); border-radius: 10px; border-collapse: separate; border-spacing: 0; }
+.cal td, .cal th { padding: 0; border: 0; line-height: 1.9; white-space: nowrap; } .cal td { width: 1.35em; text-align: center; font: 500 17px/1.9 var(--mono); }
+.cal th { padding-right: 14px; font-size: 15px; font-weight: 500; } .cal .n { width: auto; padding-left: 18px; text-align: left; font: 500 15px/1.9 var(--font); color: var(--ink-2); } .cal .ln td:not(.n) { border-top: 1.5px solid var(--ink); }
 sup, sub { font-size: .7em; line-height: 0; }
 .vids h2 small { margin-left: .8em; font-size: 14px; font-weight: 500; color: var(--ink-2); }
 
@@ -246,7 +248,7 @@ sup, sub { font-size: .7em; line-height: 0; }
   .stk td { margin-top: 5px; } .stk td[data-h] { display: grid; grid-template-columns: 6.4em minmax(0, 1fr); gap: 10px; }
   .stk td[data-h]::before { content: attr(data-h); font-size: 13px; line-height: 1.6; padding-top: 3px; color: var(--ink-2); }
   .cmp { table-layout: fixed; font-size: 14.5px; line-height: 1.65; } .cmp tr > :first-child { width: 23% !important; }
-  .tr th, .tr td { padding: 6px 5px; font-size: 14px; } .tr thead th { padding: 6px 4px; font-size: 12.5px; line-height: 1.4; white-space: normal; word-break: normal; } .tr td:first-child { padding-left: 2px; } .cal { padding: 12px; font-size: 13.5px; }
+  .tr th, .tr td { padding: 6px 5px; font-size: 14px; } .tr thead th { padding: 6px 4px; font-size: 12.5px; line-height: 1.4; white-space: normal; word-break: normal; } .tr td:first-child { padding-left: 2px; } .cal { padding: 10px 12px; } .cal td { width: 1.2em; font-size: 15px; } .cal th { padding-right: 8px; font-size: 13.5px; } .cal .n { padding-left: 10px; font-size: 13.5px; }
   .grid { font-size: 15px; } .grid th, .grid td { padding: 9px 6px; }
   .pn { grid-template-columns: 1fr; } .pn .nx { grid-column: 1; order: -1; }
   .read { width: 100%; justify-content: center; }
@@ -476,7 +478,7 @@ function start(u, meta) {
       if (me !== seq) return;
     }
     box.innerHTML = bodies.get(id) || '<p>この単元の本文がありません。</p>';
-    for (const t of box.querySelectorAll('table')) { const n = t.rows[0].cells.length; if (n < 3 || t.classList.contains('tr')) continue; const L = Math.max(...[...t.tBodies[0].querySelectorAll('td, th')].map((c) => c.textContent.length)), cmp = n === 3 && t.rows[0].cells[0].textContent === 'くらべる点' && L <= 44; t.classList.add((L <= 10 && n < 5) || cmp ? 'grid' : 'stk'); if (cmp) t.classList.add('cmp'); }
+    for (const t of box.querySelectorAll('table')) { const n = t.rows[0].cells.length; if (n < 3 || t.matches('.tr, .cal')) continue; const L = Math.max(...[...t.tBodies[0].querySelectorAll('td, th')].map((c) => c.textContent.length)), cmp = n === 3 && t.rows[0].cells[0].textContent === 'くらべる点' && L <= 44; t.classList.add((L <= 10 && n < 5) || cmp ? 'grid' : 'stk'); if (cmp) t.classList.add('cmp'); }
     box.querySelectorAll('.pg[data-t]').forEach(runner); box.querySelectorAll('.bits').forEach(bits);
     if (!first) $('h1').focus({ preventScroll: true });
     prefetch();
